@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeNest | Sign In & Sign Up</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1d4ed8',
+                        secondary: '#38bdf8',
+                        dark: '#0f172a',
+                    },
+                    boxShadow: {
+                        'soft': '0 20px 40px -15px rgba(0,0,0,0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-slate-50 font-sans h-screen flex flex-col md:flex-row overflow-hidden relative">
+
+    <!-- Back to home button -->
+    <a href="index.html"
+        class="absolute top-6 left-6 z-50 w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white md:bg-white md:text-slate-700 hover:bg-primary hover:text-white transition-all shadow-md">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+
+    <!-- Left side - Image/Branding (Hidden on mobile) -->
+    <div class="hidden md:flex md:w-1/2 bg-hero-pattern relative items-center justify-center p-12">
+        <div class="absolute inset-0 bg-primary/80 mix-blend-multiply"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-dark/90 to-transparent"></div>
+
+        <div class="relative z-10 text-white max-w-lg">
+            <a href="index.html" class="flex items-center gap-2 mb-12 group inline-flex">
+                <div class="bg-white text-primary p-2.5 rounded-xl group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-house-chimney text-2xl"></i>
+                </div>
+                <span class="text-3xl font-bold tracking-tight">SafeNest</span>
+            </a>
+
+            <h1 class="text-4xl lg:text-5xl font-bold leading-tight mb-6">Your Perfect Room is Just a Click Away.</h1>
+            <p class="text-blue-100 text-lg mb-8 leading-relaxed">Join thousands of students and professionals who have
+                found their ideal boarding places through SafeNest.</p>
+
+            <div class="flex items-center gap-4">
+                <div class="flex -space-x-3">
+                    <img class="w-12 h-12 rounded-full border-2 border-primary" src="https://i.pravatar.cc/100?img=4"
+                        alt="User">
+                    <img class="w-12 h-12 rounded-full border-2 border-primary" src="https://i.pravatar.cc/100?img=5"
+                        alt="User">
+                    <img class="w-12 h-12 rounded-full border-2 border-primary" src="https://i.pravatar.cc/100?img=6"
+                        alt="User">
+                </div>
+                <div class="text-sm font-medium">Trusted by 2k+ users<br>across Sri Lanka</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right side - Forms -->
+    <div
+        class="w-full md:w-1/2 h-full overflow-y-auto bg-white flex flex-col justify-center px-6 md:px-16 lg:px-24 py-12 relative">
+
+        <!-- Mobile Header (Visible only on mobile) -->
+        <div class="md:hidden flex flex-col items-center mb-10 mt-10">
+            <div class="bg-primary text-white p-3 rounded-xl mb-4">
+                <i class="fa-solid fa-house-chimney text-2xl"></i>
+            </div>
+            <h1 class="text-2xl font-bold text-slate-800">Welcome to SafeNest</h1>
+            <p class="text-slate-500 text-center mt-2">Find your perfect boarding place today.</p>
+        </div>
+
+        <div class="max-w-md w-full mx-auto">
+            <!-- Form Toggler -->
+            <div class="bg-slate-100 p-1 rounded-xl flex mb-8">
+                <button id="btn-login"
+                    class="flex-1 py-2.5 rounded-lg text-sm font-bold bg-white text-slate-800 shadow-sm transition-all text-center">Sign
+                    In</button>
+                <button id="btn-register"
+                    class="flex-1 py-2.5 rounded-lg text-sm font-bold text-slate-500 hover:text-slate-700 transition-all text-center">Sign
+                    Up</button>
+            </div>
+
+            <!-- Sign In Form -->
+            <div id="form-login" class="block animate-fade-in">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-slate-800 mb-2">Welcome Back</h2>
+                    <p class="text-slate-500">Please enter your details to sign in.</p>
+                </div>
+
+                <form onsubmit="event.preventDefault(); window.location.href='index.html';" class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Email Address</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input required type="email" placeholder="hello@example.com"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-11 pr-4 py-3 text-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <label class="block text-sm font-semibold text-slate-700">Password</label>
+                            <a href="#" class="text-xs font-semibold text-primary hover:text-blue-700">Forgot
+                                password?</a>
+                        </div>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input required type="password" placeholder="••••••••"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-11 pr-4 py-3 text-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
+                            <button type="button"
+                                class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center">
+                        <input type="checkbox" id="remember"
+                            class="w-4 h-4 text-primary rounded border-slate-300 focus:ring-primary">
+                        <label for="remember" class="ml-2 text-sm text-slate-600 cursor-pointer">Remember me for 30
+                            days</label>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-slate-900 hover:bg-primary text-white py-3.5 rounded-xl font-bold transition-all shadow-lg hover:shadow-primary/30 mt-2">
+                        Sign In
+                    </button>
+
+                    <div class="relative flex items-center py-4">
+                        <div class="flex-grow border-t border-slate-200"></div>
+                        <span class="flex-shrink-0 mx-4 text-slate-400 text-sm font-medium">Or continue with</span>
+                        <div class="flex-grow border-t border-slate-200"></div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <button type="button"
+                            class="flex items-center justify-center gap-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 py-2.5 rounded-xl font-semibold transition-colors">
+                            <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-5 h-5"
+                                alt="Google"> Google
+                        </button>
+                        <button type="button"
+                            class="flex items-center justify-center gap-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 py-2.5 rounded-xl font-semibold transition-colors">
+                            <i class="fa-brands fa-facebook text-blue-600 text-lg"></i> Facebook
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div id="form-register" class="hidden animate-fade-in">
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-slate-800 mb-2">Create Account</h2>
+                    <p class="text-slate-500">Join SafeNest to find or list properties.</p>
+                </div>
+
+                <form onsubmit="event.preventDefault(); window.location.href='index.html';" class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">First Name</label>
+                            <input required type="text" placeholder="John"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Last Name</label>
+                            <input required type="text" placeholder="Doe"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Account Type</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label
+                                class="border border-slate-200 rounded-xl p-3 flex items-center gap-3 cursor-pointer hover:border-primary transition-colors has-[:checked]:border-primary has-[:checked]:bg-blue-50">
+                                <input type="radio" name="account_type" value="tenant" checked
+                                    class="w-4 h-4 text-primary focus:ring-primary">
+                                <span class="font-medium text-slate-700 text-sm">Tenant</span>
+                            </label>
+                            <label
+                                class="border border-slate-200 rounded-xl p-3 flex items-center gap-3 cursor-pointer hover:border-primary transition-colors has-[:checked]:border-primary has-[:checked]:bg-blue-50">
+                                <input type="radio" name="account_type" value="owner"
+                                    class="w-4 h-4 text-primary focus:ring-primary">
+                                <span class="font-medium text-slate-700 text-sm">Property Owner</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Email Address</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input required type="email" placeholder="hello@example.com"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-11 pr-4 py-3 text-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-1.5">Password</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input required type="password" placeholder="Create a password"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-11 pr-4 py-3 text-slate-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors">
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-slate-500 mt-2">By creating an account, you agree to our <a href="#"
+                            class="text-primary hover:underline">Terms of Service</a> and <a href="#"
+                            class="text-primary hover:underline">Privacy Policy</a>.</p>
+
+                    <button type="submit"
+                        class="w-full bg-primary hover:bg-blue-600 text-white py-3.5 rounded-xl font-bold transition-all shadow-lg hover:shadow-primary/30 mt-4">
+                        Create Account
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <style>
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnLogin = document.getElementById('btn-login');
+            const btnRegister = document.getElementById('btn-register');
+            const formLogin = document.getElementById('form-login');
+            const formRegister = document.getElementById('form-register');
+
+            btnLogin.addEventListener('click', () => {
+                // Style buttons
+                btnLogin.classList.add('bg-white', 'text-slate-800', 'shadow-sm');
+                btnLogin.classList.remove('text-slate-500');
+
+                btnRegister.classList.remove('bg-white', 'text-slate-800', 'shadow-sm');
+                btnRegister.classList.add('text-slate-500');
+
+                // Show/Hide forms
+                formLogin.classList.remove('hidden');
+                formLogin.classList.add('block');
+                formRegister.classList.add('hidden');
+                formRegister.classList.remove('block');
+            });
+
+            btnRegister.addEventListener('click', () => {
+                // Style buttons
+                btnRegister.classList.add('bg-white', 'text-slate-800', 'shadow-sm');
+                btnRegister.classList.remove('text-slate-500');
+
+                btnLogin.classList.remove('bg-white', 'text-slate-800', 'shadow-sm');
+                btnLogin.classList.add('text-slate-500');
+
+                // Show/Hide forms
+                formRegister.classList.remove('hidden');
+                formRegister.classList.add('block');
+                formLogin.classList.add('hidden');
+                formLogin.classList.remove('block');
+            });
+
+            // Password toggle visibility
+            const passwordToggles = document.querySelectorAll('.fa-eye');
+            passwordToggles.forEach(toggle => {
+                toggle.parentElement.addEventListener('click', function () {
+                    const input = this.previousElementSibling;
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        this.innerHTML = '<i class="fa-solid fa-eye-slash"></i>';
+                    } else {
+                        input.type = 'password';
+                        this.innerHTML = '<i class="fa-solid fa-eye"></i>';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

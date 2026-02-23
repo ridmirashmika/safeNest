@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeNest | Find Boarding Places</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1d4ed8',
+                        secondary: '#38bdf8',
+                        dark: '#0f172a',
+                    },
+                    boxShadow: {
+                        'soft': '0 20px 40px -15px rgba(0,0,0,0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-slate-50 font-sans mt-20">
+
+    <!-- Navbar -->
+    <nav id="navbar"
+        class="fixed top-0 w-full z-50 transition-all duration-300 shadow-sm bg-white border-b border-slate-100 py-3 px-6 md:px-12 lg:px-24">
+        <div class="flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="bg-primary text-white p-2 rounded-lg group-hover:bg-secondary transition-colors">
+                    <i class="fa-solid fa-house-chimney text-xl"></i>
+                </div>
+                <span
+                    class="logo-text text-2xl font-bold tracking-tight text-slate-800 transition-colors duration-300">SafeNest</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8 font-medium">
+                <a href="index.html" class="nav-link text-slate-600 hover:text-primary transition-colors">Home</a>
+                <a href="places.html"
+                    class="nav-link text-primary font-bold transition-colors border-b-2 border-primary pb-1">Find
+                    Places</a>
+                <a href="about.html" class="nav-link text-slate-600 hover:text-primary transition-colors">About Us</a>
+                <a href="contact.html" class="nav-link text-slate-600 hover:text-primary transition-colors">Contact</a>
+                <a href="register.html"
+                    class="bg-primary hover:bg-blue-600 text-white px-5 py-2.5 rounded-full font-semibold transition-all shadow-md hover:shadow-primary/30">
+                    Sign In
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-2xl focus:outline-none text-slate-800">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="hidden flex-col gap-4 mt-4 bg-white p-6 rounded-2xl shadow-xl border border-slate-100 absolute top-full left-4 right-4 text-slate-800">
+            <a href="index.html"
+                class="font-medium hover:text-primary transition-colors py-2 border-b border-slate-100">Home</a>
+            <a href="places.html" class="font-medium text-primary transition-colors py-2 border-b border-slate-100">Find
+                Places</a>
+            <a href="about.html"
+                class="font-medium hover:text-primary transition-colors py-2 border-b border-slate-100">About Us</a>
+            <a href="contact.html"
+                class="font-medium hover:text-primary transition-colors py-2 border-b border-slate-100">Contact</a>
+            <a href="register.html"
+                class="bg-primary text-white px-6 py-3 rounded-xl font-semibold mt-2 w-full text-center block">Sign
+                In</a>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="bg-dark py-12 md:py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-primary/20"></div>
+        <div class="container mx-auto px-6 md:px-12 lg:px-24 relative z-10 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Find Your Space</h1>
+            <p class="text-slate-300 text-lg max-w-2xl mx-auto">Browse our complete list of verified premium boarding
+                places.</p>
+        </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="container mx-auto px-6 md:px-12 lg:px-24 py-12">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Sidebar Filters -->
+            <aside class="w-full lg:w-1/4">
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 sticky top-28">
+                    <h3 class="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-filter text-primary"></i> Filters
+                    </h3>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Location</label>
+                        <select
+                            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-600 focus:outline-none focus:border-primary">
+                            <option>All Locations</option>
+                            <option>Colombo</option>
+                            <option>Malabe</option>
+                            <option>Nugegoda</option>
+                            <option>Kandy</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Price Range / Month</label>
+                        <div class="flex gap-2 items-center">
+                            <input type="number" placeholder="Min"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-600 focus:outline-none focus:border-primary">
+                            <span class="text-slate-400">-</span>
+                            <input type="number" placeholder="Max"
+                                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-600 focus:outline-none focus:border-primary">
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold text-slate-700 mb-3">Accommodation Type</label>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" checked
+                                    class="w-4 h-4 text-primary rounded border-slate-300 focus:ring-primary">
+                                <span class="text-slate-600">Single Room</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" checked
+                                    class="w-4 h-4 text-primary rounded border-slate-300 focus:ring-primary">
+                                <span class="text-slate-600">Shared Room</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox"
+                                    class="w-4 h-4 text-primary rounded border-slate-300 focus:ring-primary">
+                                <span class="text-slate-600">Annex</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button
+                        class="w-full bg-slate-900 hover:bg-primary text-white py-3 rounded-xl font-bold transition-colors">
+                        Apply Filters
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Results -->
+            <main class="w-full lg:w-3/4">
+                <div class="flex justify-between items-center mb-6">
+                    <p class="text-slate-600 font-medium">Showing <span class="text-slate-900 font-bold">1-6</span> of
+                        24 results</p>
+                    <select
+                        class="bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm text-slate-600 focus:outline-none">
+                        <option>Sort by: Recommended</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Newest First</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Place 1 -->
+                    <div
+                        class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl card-hover border border-slate-100 flex flex-col">
+                        <div class="relative h-60 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=2070"
+                                class="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+                                alt="Room">
+                            <div
+                                class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-primary shadow-sm">
+                                Verified</div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex justify-between items-start mb-2">
+                                <div>
+                                    <h3 class="text-xl font-bold text-slate-800">Luxury Student Annex</h3>
+                                    <p class="text-slate-500 text-sm"><i class="fa-solid fa-location-dot"></i> Kohuwala
+                                    </p>
+                                </div>
+                                <div class="bg-blue-50 text-blue-700 p-2 rounded-lg text-sm font-semibold">Single</div>
+                            </div>
+                            <div class="flex gap-4 text-slate-500 text-sm my-4 pb-4 border-b border-slate-100">
+                                <div class="flex items-center gap-1"><i class="fa-solid fa-bed"></i> 1 Bed</div>
+                                <div class="flex items-center gap-1"><i class="fa-solid fa-wifi"></i> WiFi</div>
+                            </div>
+                            <div class="mt-auto flex justify-between items-center">
+                                <div>
+                                    <span class="text-xl font-bold text-slate-800">Rs. 25,000</span>
+                                    <span class="text-slate-500 text-sm">/mo</span>
+                                </div>
+                                <a href="contact.html"
+                                    class="bg-primary text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-blue-600 transition-colors">Details</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Place 2 -->
+                    <div
+                        class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl card-hover border border-slate-100 flex flex-col">
+                        <div class="relative h-60 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1502672260266-1c1de2d93688?q=80&w=1980"
+                                class="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+                                alt="Room">
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex justify-between items-start mb-2">
+                                <div>
+                                    <h3 class="text-xl font-bold text-slate-800">Cozy Girls Boarding</h3>
+                                    <p class="text-slate-500 text-sm"><i class="fa-solid fa-location-dot"></i>
+                                        Bambalapitiya</p>
+                                </div>
+                                <div class="bg-purple-50 text-purple-700 p-2 rounded-lg text-sm font-semibold">Female
+                                </div>
+                            </div>
+                            <div class="flex gap-4 text-slate-500 text-sm my-4 pb-4 border-b border-slate-100">
+                                <div class="flex items-center gap-1"><i class="fa-solid fa-bed"></i> 2 Beds</div>
+                                <div class="flex items-center gap-1"><i class="fa-solid fa-shield"></i> Security</div>
+                            </div>
+                            <div class="mt-auto flex justify-between items-center">
+                                <div>
+                                    <span class="text-xl font-bold text-slate-800">Rs. 15,000</span>
+                                    <span class="text-slate-500 text-sm">/mo</span>
+                                </div>
+                                <a href="contact.html"
+                                    class="bg-primary text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-blue-600 transition-colors">Details</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Place 3 -->
+                    <div
+                        class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl card-hover border border-slate-100 flex flex-col">
+                        <div class="relative h-60 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?q=80&w=2070"
+                                class="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+                                alt="Room">
+                            <div
+                                class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-primary shadow-sm">
+                                Verified</div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex justify-between items-start mb-2">
+                                <div>
+                                    <h3 class="text-xl font-bold text-slate-800">Modern Boys Hostel</h3>
+                                    <p class="text-slate-500 text-sm"><i class="fa-solid fa-location-dot"></i> Malabe
+                                    </p>
+                                </div>
+                                <div class="bg-emerald-50 text-emerald-700 p-2 rounded-lg text-sm font-semibold">Shared
+                                </div>
+                            </div>
+                            <div class="flex gap-4 text-slate-500 text-sm my-4 pb-4 border-b border-slate-100">
+                                <div class="flex items-center gap-1"><i class="fa-solid fa-fan"></i> A/C</div>
+                                <div class="flex items-center gap-1"><i class="fa-solid fa-utensils"></i> Meals</div>
+                            </div>
+                            <div class="mt-auto flex justify-between items-center">
+                                <div>
+                                    <span class="text-xl font-bold text-slate-800">Rs. 18,000</span>
+                                    <span class="text-slate-500 text-sm">/mo</span>
+                                </div>
+                                <a href="contact.html"
+                                    class="bg-primary text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-blue-600 transition-colors">Details</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Place 4 -->
+                    <div
+                        class="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl card-hover border border-slate-100 flex flex-col">
+                        <div class="relative h-60 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1598928506311-c55d40f9285c?q=80&w=2070"
+                                class="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+                                alt="Room">
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex justify-between items-start mb-2">
+                                <div>
+                                    <h3 class="text-xl font-bold text-slate-800">Peaceful Garden Room</h3>
+                                    <p class="text-slate-500 text-sm"><i class="fa-solid fa-location-dot"></i> Nugegoda
+                                    </p>
+                                </div>
+                                <div class="bg-blue-50 text-blue-700 p-2 rounded-lg text-sm font-semibold">Single</div>
+                            </div>
+                            <div class="flex gap-4 text-slate-500 text-sm my-4 pb-4 border-b border-slate-100">
+                                <div class="flex items-center gap-1"><i class="fa-solid fa-bed"></i> 1 Bed</div>
+                                <div class="flex items-center gap-1"><i class="fa-solid fa-car"></i> Parking</div>
+                            </div>
+                            <div class="mt-auto flex justify-between items-center">
+                                <div>
+                                    <span class="text-xl font-bold text-slate-800">Rs. 22,000</span>
+                                    <span class="text-slate-500 text-sm">/mo</span>
+                                </div>
+                                <a href="contact.html"
+                                    class="bg-primary text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-blue-600 transition-colors">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex justify-center mt-12 gap-2">
+                    <button
+                        class="w-10 h-10 rounded-xl bg-slate-200 text-slate-600 font-bold hover:bg-slate-300 transition-colors"><i
+                            class="fa-solid fa-chevron-left"></i></button>
+                    <button class="w-10 h-10 rounded-xl bg-primary text-white font-bold shadow-md">1</button>
+                    <button
+                        class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-slate-600 font-bold hover:bg-slate-50 transition-colors">2</button>
+                    <button
+                        class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-slate-600 font-bold hover:bg-slate-50 transition-colors">3</button>
+                    <button
+                        class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-slate-600 font-bold hover:bg-slate-50 transition-colors"><i
+                            class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-8 border-t border-slate-800 mt-10">
+        <div class="container mx-auto px-6 md:px-12 lg:px-24">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <a href="index.html" class="flex items-center gap-2 mb-6 md:mb-0 text-white group">
+                    <div class="bg-primary p-2 rounded-lg">
+                        <i class="fa-solid fa-house-chimney"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight">SafeNest</span>
+                </a>
+                <div class="flex gap-4">
+                    <a href="index.html" class="hover:text-white transition">Home</a>
+                    <a href="places.html" class="hover:text-white transition">Places</a>
+                    <a href="about.html" class="hover:text-white transition">About</a>
+                    <a href="contact.html" class="hover:text-white transition">Contact</a>
+                </div>
+            </div>
+            <div class="text-center text-sm text-slate-500 border-t border-slate-800 pt-6">
+                &copy; 2026 SafeNest Sri Lanka. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>
